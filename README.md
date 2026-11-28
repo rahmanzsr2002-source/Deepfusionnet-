@@ -46,6 +46,17 @@ python -m venv .venv
 .venv/bin/python run.py
 ```
 
+## ☁️ Deploy on Railway
+1. Push this project to GitHub, then create a Railway account and choose **New Project → Deploy from GitHub repo**.
+2. Select this repository. Railway detects Python dependencies from `requirements.txt`.
+3. In the service settings, set the **Start Command** to `python run.py`.
+4. Set the **Healthcheck Path** to `/health`, then deploy and generate a public domain.
+5. Select a service plan with enough memory for the PyTorch model. Model loading happens during startup.
+
+The app listens on Railway's `PORT` and serves both the UI and prediction API from the same domain.
+The checkpoint is stored with Git LFS; if startup logs say the checkpoint is missing or invalid, verify
+that the Railway source checkout downloaded the actual `.pt` file rather than the small LFS pointer.
+
 ## 🌐 ব্যবহার
 - ব্রাউজারে **http://localhost:8000** যান
 - JPG, PNG, বা WEBP ইমেজ আপলোড করুন
