@@ -317,7 +317,8 @@ def load_hybrid(weights_path="hybrid.pt", config_path="hybrid_config.json", devi
         setattr(CFG, k, tuple(v) if isinstance(v, list) else v)
     model = HybridFusionNet(cfg["cnn_name"], cfg["vit_name"], use_cnn=cfg["use_cnn"], use_vit=cfg["use_vit"],
                             use_freq=cfg["use_freq"], use_cbam=cfg["use_cbam"])
-    state = torch.load(weights_path, map_location="cpu")
+    # This project-supplied checkpoint requires pickle features blocked by weights_only=True.
+    state = torch.load(weights_path, map_location="cpu", weights_only=False)
     model.load_state_dict(state, strict=True)
     return model.float().to(device).eval(), cfg
 

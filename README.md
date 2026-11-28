@@ -48,9 +48,8 @@ python -m venv .venv
 
 ## ☁️ Deploy on Railway
 1. Push this project to GitHub, then create a Railway account and choose **New Project → Deploy from GitHub repo**.
-2. Select this repository. Railway detects Python dependencies from `requirements.txt`.
-3. In the service settings, set the **Start Command** to `python run.py`.
-4. Set the **Healthcheck Path** to `/health`, then deploy and generate a public domain.
+2. Select this repository. `railpack.json` installs CPU-only PyTorch from `requirements-railway.txt` and starts the app.
+3. Set the **Healthcheck Path** to `/health`, then deploy and generate a public domain on port `8000`.
 5. Select a service plan with enough memory for the PyTorch model. Model loading happens during startup.
 
 The app listens on Railway's `PORT` and serves both the UI and prediction API from the same domain.
