@@ -16,6 +16,6 @@
     }
   },
   "deploy": {
-    "startCommand": "python run.py"
+    "startCommand": "/app/.venv/bin/python run.py"
   }
 }
