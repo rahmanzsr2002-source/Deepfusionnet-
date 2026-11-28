@@ -14,6 +14,7 @@ EXPECTED_SHA256 = "8d9ff4d83d453b68ea129a0278da57d89cd52d23a04e8d6255c0efefdfec2
 
 
 def main() -> None:
+    CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
     urlretrieve(CHECKPOINT_URL, CHECKPOINT)
 
     with CHECKPOINT.open("rb") as checkpoint_file:

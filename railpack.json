@@ -11,6 +11,10 @@
           "src": "requirements-railway.txt",
           "dest": "requirements-railway.txt"
         },
+        {
+          "src": "fetch_railway_checkpoint.py",
+          "dest": "fetch_railway_checkpoint.py"
+        },
         "/app/.venv/bin/pip install --no-cache-dir -r requirements-railway.txt",
         "python fetch_railway_checkpoint.py"
       ]
