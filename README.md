@@ -53,8 +53,7 @@ python -m venv .venv
 5. Select a service plan with enough memory for the PyTorch model. Model loading happens during startup.
 
 The app listens on Railway's `PORT` and serves both the UI and prediction API from the same domain.
-The checkpoint is stored with Git LFS; if startup logs say the checkpoint is missing or invalid, verify
-that the Railway source checkout downloaded the actual `.pt` file rather than the small LFS pointer.
+The Railway build downloads the Git LFS checkpoint and verifies its SHA-256 before starting the app.
 
 ## 🌐 ব্যবহার
 - ব্রাউজারে **http://localhost:8000** যান

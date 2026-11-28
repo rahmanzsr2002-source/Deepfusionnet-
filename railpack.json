@@ -12,7 +12,7 @@
           "dest": "requirements-railway.txt"
         },
         "/app/.venv/bin/pip install --no-cache-dir -r requirements-railway.txt",
-        "python -c 'import hashlib, urllib.request; p=\"checkpoints/hybrid_finetuned_v2.pt\"; u=\"https://media.githubusercontent.com/media/rahmanzsr2002-source/Deepfusionnet-/f954eb0a0ce1470247ce8b562e343f423e3b12e6/checkpoints/hybrid_finetuned_v2.pt\"; urllib.request.urlretrieve(u,p); f=open(p,\"rb\"); actual=hashlib.file_digest(f,\"sha256\").hexdigest(); f.close(); expected=\"8d9ff4d83d453b68ea129a0278da57d89cd52d23a04e8d6255c0efefdfec2649\"; assert actual == expected, \"Checkpoint SHA256 mismatch: \" + actual'"
+        "python fetch_railway_checkpoint.py"
       ]
     }
   },
