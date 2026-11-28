@@ -1,0 +1,84 @@
+{
+  "model_name": "HybridFusionNet",
+  "cnn_name": "efficientnet_v2_s",
+  "vit_name": "vit_b_16",
+  "use_cnn": true,
+  "use_vit": true,
+  "use_freq": true,
+  "use_cbam": true,
+  "img_size": 224,
+  "raw_size": 32,
+  "freq_size": 32,
+  "architecture": {
+    "img_size": 224,
+    "raw_size": 32,
+    "freq_size": 32,
+    "freq_low_cut": 6,
+    "cnn_patch_sizes": [
+      112
+    ],
+    "cnn_patch_input": 112,
+    "vit_patch_sizes": [
+      16,
+      32,
+      56
+    ],
+    "freq_dim": 192,
+    "fusion_dim": 256,
+    "clf_hidden": 128,
+    "clf_dropout": 0.35
+  },
+  "class_names": [
+    "REAL",
+    "FAKE"
+  ],
+  "positive_class": "FAKE",
+  "threshold": 0.5,
+  "image_color": "RGB",
+  "input_range": [
+    0.0,
+    1.0
+  ],
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "preprocessing": "RGB \u2192 bicubic resize to raw_size\u00d7raw_size \u2192 float [0,1]. Inside the model: bicubic resize to img_size + ImageNet mean/std (CNN/ViT branches); fixed FFT/DCT/Haar maps at raw_size (frequency branch). hybrid_model.preprocess_pil() does the outside part.",
+  "training": {
+    "dataset": "CIFAKE (REAL vs AI-generated, 32\u00d732)",
+    "preset": "All",
+    "split_mode": "official",
+    "split_sizes": {
+      "train": 83896,
+      "val": 14806,
+      "test": 19962
+    },
+    "best_epoch": 16,
+    "trained_epochs": 30,
+    "configured_epochs": 30,
+    "epochs_cnn": 20,
+    "epochs_vit": 20,
+    "epochs_freq": 20
+  },
+  "params_million": 107.45,
+  "test_metrics": {
+    "accuracy": 0.9859733493637912,
+    "precision": 0.9837130295763389,
+    "recall": 0.9882553704075487,
+    "specificity": 0.9837,
+    "f1": 0.9859789684526791,
+    "roc_auc": 0.998004858462156,
+    "mcc": 0.971957165632239,
+    "tn": 9837,
+    "fp": 163,
+    "fn": 117,
+    "tp": 9845,
+    "test_loss": 0.13679633920898127
+  }
+}
